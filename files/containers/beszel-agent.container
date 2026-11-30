@@ -7,16 +7,26 @@ After=podman.socket
 
 [Container]
 ContainerName=beszel-agent
-# renovate: datasource=docker depName=docker.io/henrygd/beszel-agent
-Image=docker.io/henrygd/beszel-agent:latest
+# renovate: datasource=docker depName=docker.io/henrygd/beszel-agent-intel
+Image=docker.io/henrygd/beszel-agent-intel:latest
 Pull=missing
 Network=host
 Environment=LISTEN=45876
 Environment=DATA_DIR=/var/lib/beszel-agent
+Environment=FILESYSTEM=nvme0n1
 EnvironmentFile=/etc/beszel-agent.env
 Volume=/var/lib/beszel-agent:/var/lib/beszel-agent:Z
 Volume=/run/podman/podman.sock:/var/run/docker.sock:ro
-Volume=/run/dbus/system_bus_socket:/var/run/dbus/system_bus_socket:ro
+Volume=/run/dbus/system_bus_socket:/run/dbus/system_bus_socket:ro
+Volume=/boot:/boot:ro
+HealthCmd=/agent health
+HealthInterval=2m
+PodmanArgs=--pid=host
+AddDevice=/dev/dri:/dev/dri
+AddDevice=/dev/nvme0n1:/dev/nvme0
+AddCapability=SYS_RAWIO
+AddCapability=SYS_ADMIN
+
 ReadOnly=true
 SecurityLabelDisable=true
 
