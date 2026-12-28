@@ -7,6 +7,7 @@ modules:
         - chezmoi
         - fish
         - fuse-libs
+        - make
         - netcat
         - tuned
         - tuned-ppd
